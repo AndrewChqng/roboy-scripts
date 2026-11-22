@@ -110,6 +110,13 @@ Touchpad gestures for volume, isolated internal brightness, and media control ha
 
 ---
 
+## Magisk `addon.d` `/cache` Fallback (Encrypted `/data` + LineageOS Recovery)
+
+Automated survival script and boot sync helper allowing Magisk `99-magisk.sh` to re-patch `boot.img` during LineageOS OTAs when recovery cannot decrypt `/data`:
+👉 **[magisk-addond-cache-fallback](./magisk-addond-cache-fallback/)**
+
+---
+
 ### Credits & Disclaimers
 
 - **AI Assistance**: Documented and verified with assistance from Antigravity (Google DeepMind) by inspecting `kscreen-doctor` CLI parameters and KWin Wayland display configuration schemas.
