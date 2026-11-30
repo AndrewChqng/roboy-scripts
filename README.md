@@ -8,7 +8,6 @@ Personal utility scripts, device notes, and system configuration guides.
 
 | Folder | Scripts / Files | Description |
 | --- | --- | --- |
-| [`magisk-addond-cache-fallback/`](./magisk-addond-cache-fallback/) | [`magisk_addon.d.sh`](./magisk-addond-cache-fallback/magisk_addon.d.sh), [`sync_magisk_addon.sh`](./magisk-addond-cache-fallback/sync_magisk_addon.sh), [`install.sh`](./magisk-addond-cache-fallback/install.sh) | Keeps Magisk `addon.d` working across ROM OTAs on encrypted `/data` with LineageOS Recovery by staging binaries in `/cache/magisk_addon`. |
 | [`fire-tv-4k-max/`](./fire-tv-4k-max/) | [`fire 4k max`](./fire-tv-4k-max/fire%204k%20max) | Disabled Amazon Fire OS bloatware/OTA package list (`pm list packages -d`) and ADB global overscan values. |
 | [`kscreen-custom-modes/`](./kscreen-custom-modes/) | [`README.md`](./kscreen-custom-modes/README.md) | Guide for adding, listing, switching, and removing custom KDE Plasma / Wayland display modes via `kscreen-doctor`. |
 | [`windows-nonadmin/`](./windows-nonadmin/) | [`nonadmin.ps1`](./windows-nonadmin/nonadmin.ps1), [`scrcpy.ps1`](./windows-nonadmin/scrcpy.ps1) | Rootless Windows PowerShell installers (`CurrentUser` / `HKCU` scope) for Oh My Posh, Zoxide, Terminal-Icons, Nerd Font, and `scrcpy`. |
@@ -19,7 +18,7 @@ Personal utility scripts, device notes, and system configuration guides.
 ---
 
 ## Android & Embedded Devices
-- **[Magisk `addon.d` `/cache` Fallback](./magisk-addond-cache-fallback/)** — Automated boot sync and fallback trampoline allowing Magisk `99-magisk.sh` to re-patch `boot.img` during LineageOS OTAs when recovery cannot decrypt `/data`.
+- **[AndrewChqng/magisk-addond-cache-fallback](https://github.com/AndrewChqng/magisk-addond-cache-fallback)** — Separated repository for keeping Magisk `addon.d` (`99-magisk.sh`) working across ROM OTAs on encrypted `/data` with LineageOS Recovery via `/cache/magisk_addon`.
 - **[Amazon Fire TV Stick 4K Max Notes](./fire-tv-4k-max/)** — List of disabled Fire OS packages and overscan calibration setting (`overscan_values`).
 
 ## Linux / KDE Plasma (Wayland)
