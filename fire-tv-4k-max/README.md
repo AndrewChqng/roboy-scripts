@@ -99,8 +99,8 @@ settings put global cached_apps_freezer enabled
 
 ### ZRAM Boot Optimization (`/data/adb/post-fs-data.d/` & `/data/adb/service.d/`)
 - Fire OS 8.1.8.5 defaults to `800 MB` zram0 with `zstd:-1` (measured `3.41×` compression ratio: `561 MB` stored in `172 MB` RAM, 4 streams).
-- `post-fs-data.d/99-zram-opt.sh`: resizes `zram0` from `800 MB → 1200 MB` (`1258291200` bytes) early in boot before apps fill swap, keeping `zstd:-1` and `max_comp_streams=4`.
-- `service.d/99-zram-opt.sh`: runs after `sys.boot_completed=1` (+25s delay after Frosty) to set `vm.page-cluster=0` (lower-latency single-page zram reads, overriding Frosty's `page-cluster=1`) and `vm.swappiness=100`.
+- `post-fs-data.d/99-zram-opt.sh`: resizes `zram0` from `800 MB → 1200 MB` (`1258291200` bytes) early in boot before apps fill swap, keeping `zstd:-1` and `max_comp_streams=4` (uses `swapon /dev/block/zram0` since BusyBox `swapon` lacks `-p`).
+- `service.d/99-zram-opt.sh`: waits for `Boot complete` in Frosty's `boot.log` before setting `vm.page-cluster=0` (overrides Frosty's `page-cluster=1`) and `vm.swappiness=100`.
 - Logs to `/data/local/tmp/zram_opt.log`.
 
 ### Perf Props & Misc Tweaks (`firetv_perf_props` Magisk Module)
