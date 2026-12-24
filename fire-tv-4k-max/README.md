@@ -31,6 +31,31 @@ Reference list of disabled Fire OS packages and display overscan settings for th
 
 ## Fire OS 8.1.8.5 (`AFTKRT` / `karat`) Debloat & Logcat Findings (2026-12-24)
 
+### Installed Magisk Modules (`/data/adb/modules/`)
+| Module ID | Name / Version | Purpose |
+| --- | --- | --- |
+| `De-bloater` | De-bloater (`v1.0`) | Systemless overlay debloat (keeps `MetricsApi`, `TvProvider`, `com.amazon.tv.routing`) |
+| `Frosty` | Frosty - Battery Saver (`4.7`) | GMS freeze, RAM/kernel tweaks, blur disable, kill tracking |
+| `adb_shell_daemon_fos` | ADB Shell (App) Daemon (`v2`) | Helper for ADB Shell App on rooted Fire OS |
+| `adep_verifier_disabler` | ADEP PackageVerifier Conflict Resolver (`v1.1`) | Disables `com.amazon.adep` verifier receiver to coexist with Play Store |
+| `aot_dexopt_defaults` | AOT Dexopt Defaults (`v1.0`) | Sets non-AOT `pm.dexopt.*` defaults to `speed-profile` |
+| `dontaudit_jdwp` | DontAudit JDWP Socket (`1.0`) | Suppresses SELinux audit spam for `@jdwp-control` (`Enforcing` kept on) |
+| `firetv_normal_bt` | Fire TV Normal Bluetooth (`1.6.0`) | Restores standard BT profiles, A2DP Source fix, LDAC toggle, `bt-tool` |
+| `firetv_passthrough` | Fire TV AV (`0.2.11-experimental`) | Audio passthrough, TrueHD mic correction, DV FEL (experimental) |
+| `firetv_perf_props` | Fire TV Perf Props (`v1.0`) | `persist.traced.enable=0` & ART minidebuginfo off (`logcat` kept on) |
+| `kftv_lite_mm_sw` | KFTV Lite Magisk Module (`v1.0`) | Sleep trigger helper for launcher |
+| `lm_msu_daemon_fos` | Launcher Manager (mSU) Daemon (`v1`) | Helper for Launcher Manager on rooted Fire OS |
+| `local_adb_fix_fos8` | Local ADB Fix (FireOS 8) (`v2`) | Allows local ADB connections on Fire OS 8 |
+
+- **Magisk settings:** `zygisk=0`, `su_restrict=0`, `bootloop=0` (Vector/Zygisk removed to save RAM).
+- **Boot scripts:** `/data/adb/post-fs-data.d/99-zram-opt.sh` & `/data/adb/service.d/99-zram-opt.sh`.
+- **Key live state:**
+  - Default home: `com.spocky.projengmenu/.ui.home.MainActivity`
+  - Accessibility: `com.spocky.projengmenu/com.spocky.projengmenu.services.ProjectivyAccessibilityService`
+  - Animations (`window`/`transition`/`animator`): `0` / `0` / `0.5`
+  - Overscan: `0.0 0.0 0.0 0.0`
+  - `cached_apps_freezer=enabled`, `network_scoring_ui_enabled=0`, `persist.perfanimation.enabled=false`, `persist.traced.enable=0`
+
 ### Magisk `De-bloater` Overlay (`/data/adb/modules/De-bloater/system/system_ext/`)
 - **Keep active:** `priv-app/MetricsApi` (`com.amazon.client.metrics.api`) — removing it causes `com.amazon.whisperlink.core.android` to crash-loop with `NoClassDefFoundError: com.amazon.client.metrics.AndroidMetricsFactoryImpl`.
 - **Keep active:** `system/priv-app/TvProvider` (`com.android.providers.tv`) — hiding it breaks `android.permission.READ_TV_LISTINGS` (`Unknown permission`), causing Projectivy Launcher to show a missing TV listing permission toast on boot. After restoring, run `pm grant com.spocky.projengmenu android.permission.READ_TV_LISTINGS`.
