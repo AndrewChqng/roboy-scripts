@@ -72,12 +72,17 @@ settings put global cached_apps_freezer enabled
 - Applied `appops` limits (`RUN_IN_BACKGROUND ignore` and `RUN_ANY_IN_BACKGROUND ignore`) to `com.spotify.tv.android`, `com.alexvas.dvr.pro`, and `io.github.muntashirakon.AppManager`.
 - Note: on AC-powered Fire TV Stick (Fire OS 8), `am set-standby-bucket` stays at `10` (`ACTIVE`) even when `app_standby_enabled=1`, so `appops` is what actually enforces background restriction.
 
-### ZRAM Boot Optimization (`/data/adb/service.d/99-zram-opt.sh`)
+### ZRAM Boot Optimization (`/data/adb/post-fs-data.d/` & `/data/adb/service.d/`)
 - Fire OS 8.1.8.5 defaults to `800 MB` zram0 with `zstd:-1` (measured `3.41×` compression ratio: `561 MB` stored in `172 MB` RAM, 4 streams).
-- Boot script runs after `sys.boot_completed=1` (+20s delay after Frosty), checks `MemAvailable` before safely calling `swapoff`, and:
-  - Resizes `zram0` from `800 MB → 1200 MB` (`1258291200` bytes), keeping `zstd:-1` and `max_comp_streams=4`.
-  - Sets `vm.page-cluster=0` (lower-latency single-page zram reads, overriding Frosty's `page-cluster=1`) and `vm.swappiness=100`.
-  - Logs to `/data/local/tmp/zram_opt.log`.
+- `post-fs-data.d/99-zram-opt.sh`: resizes `zram0` from `800 MB → 1200 MB` (`1258291200` bytes) early in boot before apps fill swap, keeping `zstd:-1` and `max_comp_streams=4`.
+- `service.d/99-zram-opt.sh`: runs after `sys.boot_completed=1` (+25s delay after Frosty) to set `vm.page-cluster=0` (lower-latency single-page zram reads, overriding Frosty's `page-cluster=1`) and `vm.swappiness=100`.
+- Logs to `/data/local/tmp/zram_opt.log`.
+
+### Perf Props & Misc Tweaks (`firetv_perf_props` Magisk Module)
+- `/data/adb/modules/firetv_perf_props/system.prop` (keeps `logcat` & `ro.logd.kernel` fully enabled; Frosty `ENABLE_SYSTEM_PROPS=0`):
+  - `persist.traced.enable=0` — stops Perfetto `traced` and `traced_probes` daemons immediately.
+  - `dalvik.vm.dex2oat-minidebuginfo=false` & `dalvik.vm.minidebuginfo=false` — skips ART mini debug symbols (faster dex2oat, smaller oat files; takes effect on reboot).
+- `settings put global network_scoring_ui_enabled 0` — disables unused network scoring UI setting.
 
 ### SELinux Audit Spam Fix (`dontaudit`)
 - While ADB is active, every app's `ADB-JDWP` thread probes `@jdwp-control` (`tcontext=u:r:su:s0`), flooding `dmesg`/logcat (`audit_lost=2093` in ~5 min).
