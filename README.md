@@ -8,7 +8,6 @@ Personal utility scripts, device notes, and system configuration guides.
 
 | Folder | Scripts / Files | Description |
 | --- | --- | --- |
-| [`fire-tv-4k-max/`](./fire-tv-4k-max/) | [`fire 4k max`](./fire-tv-4k-max/fire%204k%20max) | Disabled Amazon Fire OS bloatware/OTA package list (`pm list packages -d`) and ADB global overscan values. |
 | [`kscreen-custom-modes/`](./kscreen-custom-modes/) | [`README.md`](./kscreen-custom-modes/README.md) | Guide for adding, listing, switching, and removing custom KDE Plasma / Wayland display modes via `kscreen-doctor`. |
 | [`windows-nonadmin/`](./windows-nonadmin/) | [`nonadmin.ps1`](./windows-nonadmin/nonadmin.ps1), [`scrcpy.ps1`](./windows-nonadmin/scrcpy.ps1) | Rootless Windows PowerShell installers (`CurrentUser` / `HKCU` scope) for Oh My Posh, Zoxide, Terminal-Icons, Nerd Font, and `scrcpy`. |
 | [`exif-timestamp/`](./exif-timestamp/) | [`exif-timestamp.sh`](./exif-timestamp/exif-timestamp.sh) | Recursively syncs image/video file timestamps (`touch -t`) to embedded EXIF/metadata creation dates via `exiftool`. |
@@ -19,7 +18,7 @@ Personal utility scripts, device notes, and system configuration guides.
 
 ## Android & Embedded Devices
 - **[AndrewChqng/magisk-addond-cache-fallback](https://github.com/AndrewChqng/magisk-addond-cache-fallback)** — Separated repository for keeping Magisk `addon.d` (`99-magisk.sh`) working across ROM OTAs on encrypted `/data` with LineageOS Recovery via `/cache/magisk_addon`.
-- **[Amazon Fire TV Stick 4K Max Notes](./fire-tv-4k-max/)** — List of disabled Fire OS packages and overscan calibration setting (`overscan_values`).
+- **[AndrewChqng/fire-tv-4k-max](https://github.com/AndrewChqng/fire-tv-4k-max)** — Separated repository for Fire TV Stick 4K Max (`AFTKRT` / `karat`, Fire OS 8.1.8.5) debloat notes, custom Magisk modules, ZRAM boot scripts, and Frosty configuration.
 
 ## Linux / KDE Plasma (Wayland)
 - **[KDE Plasma / Wayland Custom Display Modes (`kscreen-doctor`)](./kscreen-custom-modes/)** — Instructions for adding, inspecting, switching, and removing custom resolution/refresh-rate modes.
