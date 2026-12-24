@@ -80,6 +80,16 @@ settings put global cached_apps_freezer enabled
   magiskpolicy --live "dontaudit domain su unix_stream_socket connectto"
   ```
 
+### Instant Home Button Fix (Remove 5s Black 3-Dot Loading Screen)
+- **Root cause:** Not `stopAppSwitches()` — it's Amazon's `KeyFeedbackUI` (`KeyFeedbackOverlay`, 1920x1080 `STATUS_BAR_SUB_PANEL`, `alpha=1.0`) inside `/system/system_ext/priv-app/FireTVSystemUI/FireTVSystemUI.apk` (`com.android.systemui`).
+- `KeyFeedbackUI.handleKey()` explicitly skips `"com.amazon.tv.launcher"`, so third-party launchers (e.g. Projectivy Launcher) get covered by a ~5-second full-screen black 3-dot (`ProgressDotsView`) overlay on `KEYCODE_HOME`.
+- `KeyFeedbackUI.isEnabled()` checks a single persistent system property (`persist.perfanimation.enabled`).
+- **Fix (no Xposed/APK patch required; persists across reboots):**
+  ```sh
+  su -c 'setprop persist.perfanimation.enabled false'
+  ```
+- **Verified:** `KeyFeedbackOverlay` no longer appears on Home press; screenshot at 1s jumped from `11 KB` (black 3-dot screen) to `2.1 MB` (full Projectivy home screen).
+
 ### Expected / Harmless Logcat Noise
 - `failed to connect to jdwp control socket: Permission denied` across apps while ADB is enabled (SELinux).
 - `com.amazon.tv.settings.v2` `BootCompleteReceiver`: `NameNotFoundException: com.amazon.dpcclient` (only when `dpcclient` is hidden).
