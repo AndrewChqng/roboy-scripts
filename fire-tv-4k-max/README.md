@@ -33,6 +33,8 @@ Reference list of disabled Fire OS packages and display overscan settings for th
 
 ### Magisk `De-bloater` Overlay (`/data/adb/modules/De-bloater/system/system_ext/`)
 - **Keep active:** `priv-app/MetricsApi` (`com.amazon.client.metrics.api`) — removing it causes `com.amazon.whisperlink.core.android` to crash-loop with `NoClassDefFoundError: com.amazon.client.metrics.AndroidMetricsFactoryImpl`.
+- **Keep active:** `system/priv-app/TvProvider` (`com.android.providers.tv`) — hiding it breaks `android.permission.READ_TV_LISTINGS` (`Unknown permission`), causing Projectivy Launcher to show a missing TV listing permission toast on boot. After restoring, run `pm grant com.spocky.projengmenu android.permission.READ_TV_LISTINGS`.
+- **Keep active:** `priv-app/com.amazon.tv.routing` — keeps Alexa/Karma routing intact and eliminates `RoutingAppException` errors from `com.amazon.vizzini`.
 - **Safe to hide** (empty 0-byte placeholder APK, `chmod 644`):
   - `priv-app/com.amazon.dpcclient/com.amazon.dpcclient.apk` — restoring it without Amazon's identity/MAP package causes `com.amazon.dpcclient` to crash with `NoClassDefFoundError: com.amazon.identity.auth.device.api.MultipleAccountManager`.
   - `app/AmazonDeviceMetrics/AmazonDeviceMetrics.apk`
@@ -54,6 +56,17 @@ appops set com.android.vending RUN_ANY_IN_BACKGROUND ignore
 settings put global cached_apps_freezer enabled
 ```
 > Note: `appops` restricts background execution once idle, but `gms` and `vending` still launch during boot. To keep them completely out of RAM at boot (~340 MB), disable them with `pm disable-user --user 0` and re-enable on demand.
+
+### Frosty v4.7 (Magisk Module)
+- Configured via `/data/adb/modules/Frosty/config/user_prefs`:
+  - **Enabled:** `ENABLE_RAM_OPTIMIZER=1` (`RAM_OPT_LEVEL=moderate`), `ENABLE_KERNEL_TWEAKS=1`, `ENABLE_BLUR_DISABLE=1`, `ENABLE_KILL_TRACKING=1`.
+  - **GMS Freeze enabled:** `DISABLE_TELEMETRY=1`, `DISABLE_BACKGROUND=1`, `DISABLE_LOCATION=1`, `DISABLE_PAYMENTS=1`, `DISABLE_WEARABLES=1` (47 components disabled on Fire OS TV build; active GMS services reduced from **17 → 9**).
+  - **Kept off:** `DISABLE_GAMES=0` (keeps Google Play Games sign-in/cloud saves), `DISABLE_CLOUD=0` (keeps Play Integrity / DroidGuard / Backup), `DISABLE_CONNECTIVITY=0` (keeps Cast), `ENABLE_SYSTEM_PROPS=0` & `ENABLE_LOG_KILLING=0` (keeps `logcat`), `ENABLE_DEEP_DOZE=0` / `ENABLE_SCREEN_OFF_OPT=0` / `ENABLE_GMS_ISOLATOR=0` (keeps Wi-Fi/ADB/VPN safe).
+  - **Play Store & licensing:** `com.android.vending/com.google.android.finsky.billing.iab.InAppBillingService` stays intact (bound by Projectivy Launcher).
+- RAM Optimizer tuned `psi_lmkd` (`moderate`), `use_compaction=true`, `use_freezer=true`, `usap_pool_enabled=true`, `vfs_cache_pressure=80`, `watermark_scale_factor=100`, `extra_free_kbytes=8192`. Post-reboot swap dropped to **185 / 799 MB**.
+
+### AppManager Accessibility Cleanup
+- Removed `io.github.muntashirakon.AppManager/.accessibility.NoRootAccessibilityService` from `enabled_accessibility_services` (unnecessary on a rooted device; frees ~53 MB RAM while keeping `ProjectivyAccessibilityService` intact).
 
 ### SELinux Audit Spam Fix (`dontaudit`)
 - While ADB is active, every app's `ADB-JDWP` thread probes `@jdwp-control` (`tcontext=u:r:su:s0`), flooding `dmesg`/logcat (`audit_lost=2093` in ~5 min).
