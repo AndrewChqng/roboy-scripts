@@ -55,6 +55,18 @@ settings put global cached_apps_freezer enabled
 ```
 > Note: `appops` restricts background execution once idle, but `gms` and `vending` still launch during boot. To keep them completely out of RAM at boot (~340 MB), disable them with `pm disable-user --user 0` and re-enable on demand.
 
+### SELinux Audit Spam Fix (`dontaudit`)
+- While ADB is active, every app's `ADB-JDWP` thread probes `@jdwp-control` (`tcontext=u:r:su:s0`), flooding `dmesg`/logcat (`audit_lost=2093` in ~5 min).
+- Keep SELinux **`Enforcing`** (Permissive still evaluates every policy check and logs more audit noise).
+- Suppress only the log spam via a Magisk module (`/data/adb/modules/dontaudit_jdwp/sepolicy.rule`):
+  ```
+  dontaudit domain su unix_stream_socket connectto
+  ```
+- Apply live without rebooting:
+  ```sh
+  magiskpolicy --live "dontaudit domain su unix_stream_socket connectto"
+  ```
+
 ### Expected / Harmless Logcat Noise
 - `failed to connect to jdwp control socket: Permission denied` across apps while ADB is enabled (SELinux).
 - `com.amazon.tv.settings.v2` `BootCompleteReceiver`: `NameNotFoundException: com.amazon.dpcclient` (only when `dpcclient` is hidden).
