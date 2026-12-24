@@ -68,6 +68,10 @@ settings put global cached_apps_freezer enabled
 ### AppManager Accessibility Cleanup
 - Removed `io.github.muntashirakon.AppManager/.accessibility.NoRootAccessibilityService` from `enabled_accessibility_services` (unnecessary on a rooted device; frees ~53 MB RAM while keeping `ProjectivyAccessibilityService` intact).
 
+### Background App Restrictions (Zero-RAM Greenify Alternative)
+- Applied `appops` limits (`RUN_IN_BACKGROUND ignore` and `RUN_ANY_IN_BACKGROUND ignore`) to `com.spotify.tv.android`, `com.alexvas.dvr.pro`, and `io.github.muntashirakon.AppManager`.
+- Note: on AC-powered Fire TV Stick (Fire OS 8), `am set-standby-bucket` stays at `10` (`ACTIVE`) even when `app_standby_enabled=1`, so `appops` is what actually enforces background restriction.
+
 ### SELinux Audit Spam Fix (`dontaudit`)
 - While ADB is active, every app's `ADB-JDWP` thread probes `@jdwp-control` (`tcontext=u:r:su:s0`), flooding `dmesg`/logcat (`audit_lost=2093` in ~5 min).
 - Keep SELinux **`Enforcing`** (Permissive still evaluates every policy check and logs more audit noise).
@@ -88,7 +92,7 @@ settings put global cached_apps_freezer enabled
   ```sh
   su -c 'setprop persist.perfanimation.enabled false'
   ```
-- **Verified:** `KeyFeedbackOverlay` no longer appears on Home press; screenshot at 1s jumped from `11 KB` (black 3-dot screen) to `2.1 MB` (full Projectivy home screen).
+- **Verified:** `KeyFeedbackOverlay` no longer appears on Home press; screenshot at 1s jumped from `11 KB` (black 3-dot screen) to `2.1 MB` (full Projectivy home screen). Vector/Zygisk were removed afterward to save RAM.
 
 ### Expected / Harmless Logcat Noise
 - `failed to connect to jdwp control socket: Permission denied` across apps while ADB is enabled (SELinux).
